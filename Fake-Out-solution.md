@@ -1,0 +1,39 @@
+To properly make a Fake Out strike in pf2e we're going to need two effects and a macro. Effect 1 needs three rule elements on it. Two to handle the 'did damage to enemy since the start of your last turn' +1:
+
+```json
+{
+  "key": "RollOption",
+  "toggleable": true,
+  "option": "fake-out-previously-injured",
+  "value": false,
+  "domain": "attack-roll",
+  "label": "Previously injured target this turn"
+}
+```
+```json
+{
+  "key": "FlatModifier",
+  "label": "Previously Injured",
+  "selector": "attack-roll",
+  "value": 1,
+  "type": "circumstance",
+  "predicate": [
+    "fake-out-previously-injured"
+  ]
+}
+```
+And a third to apply an effect to the target when we Strike: 
+```json
+{
+  "key": "EphemeralEffect",
+  "selectors": [
+    "attack-roll"
+  ],
+  "uuid": "<PLACEHOLDER>"
+}
+```
+keep that `<PLACEHOLDER>` in mind, we're going to edit it in a sec.
+
+Creating the effect (you can just paste RE data in, the 'type' that it defaults to doesn't matter, just the `key` in the pasted data):
+https://github.com/user-attachments/assets/9c659836-d5b4-44ce-89ac-a791570088f2
+

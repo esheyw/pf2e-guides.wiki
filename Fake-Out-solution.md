@@ -35,5 +35,5 @@ And a third to apply an effect to the target when we Strike:
 keep that `<PLACEHOLDER>` in mind, we're going to edit it in a sec.
 
 Creating the effect (you can just paste RE data in, the 'type' that it defaults to doesn't matter, just the `key` in the pasted data):
-![](https://github.com/user-attachments/assets/9c659836-d5b4-44ce-89ac-a791570088f2)
+![creating](https://github.com/user-attachments/assets/9c659836-d5b4-44ce-89ac-a791570088f2)
 

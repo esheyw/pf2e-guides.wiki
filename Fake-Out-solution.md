@@ -66,3 +66,27 @@ and the second which then adds `5` to AC bringing us up to the remaster base Aid
 
 https://github.com/user-attachments/assets/e59f60ed-2311-4757-9ff9-132027eee1c2
 
+Next we need to replace the placeholder in Effect 1 with the UUID of Effect 2. To get the UUID, just left-click(v12+) or right-click(v11 or earlier) the book icon in the effect's header bar:
+![](https://i.imgur.com/hoSFZjq.png)
+and it'll be put into your clipboard. Then open Effect 1, go down to the EphemeralEffect RE, and replace `<PLACEHOLDER>` by pasting:
+![](https://i.imgur.com/w3UBkhg.png)
+
+Now we need to tie these together with a macro. Copy the UUID of Effect 1, you'll need to paste it into the following:
+```js
+if (!actor) return ui.notifications.error("Please select your token or assign yourself a character with a token on the current scene.");
+if (game.users.targets.size === 0) return ui.notifications.error("Fake Out requires a target")
+
+const selfEffectBase = fromUuidSync("EFFECT 1 UUID HERE");
+const [selfEffect] = await actor.createEmbdeddedDocuments("Item", [selfEffectBase])
+
+/*
+ * actions[0] is top action in your list. This will, in most cases, be the ranged weapon you want to strike with.
+ * If you want to be more specific, actions.find(a => a.slug === "weapon-slug") should be sufficient unless you're
+ * holding more of one of the same weapon, in which case you can use actions.find(a => a.label === "Displayed Label")
+ * just be aware that that will change with the item name, including when you change runes.
+ */
+const strikeAction = actor.system.actions[0] 
+// variants[0] is MAP 0, which should always be correct for a reaction. Change to 1 or 2 if that's not true in your case for some reason.
+await strikeAction.variants[0].roll({ consumeAmmo: false });
+await selfEffect.delete();
+```

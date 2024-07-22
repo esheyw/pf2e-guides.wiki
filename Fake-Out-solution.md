@@ -93,3 +93,5 @@ const strikeAction = actor.system.actions[0]
 await strikeAction.variants[0].roll({ consumeAmmo: false });
 await selfEffect.delete();
 ```
+
+
